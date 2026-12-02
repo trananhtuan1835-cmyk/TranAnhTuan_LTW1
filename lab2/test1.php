@@ -35,7 +35,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lab 2</title>
-    <link rel="stylesheet" href="../CSS/lab2.css">
+    <link rel="stylesheet" href="../CSS/lab2/Test1.css.css">
 </head>
 <body>
     <nav> 
