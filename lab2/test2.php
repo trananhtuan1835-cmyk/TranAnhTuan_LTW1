@@ -42,7 +42,7 @@ $deliveryMethods = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TechStore - Giới thiệu sản phẩm</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../CSS/lab2/Test2.css">
+    <link rel="stylesheet" href="../assets/CSS/lab2/Test2.css">
 </head>
 <body>
 

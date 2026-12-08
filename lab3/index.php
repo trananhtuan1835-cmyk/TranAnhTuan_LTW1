@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/functions/common.php';
-
 $products_C1 = [
     ["id" => "LT001", "proname" => "Dell Inspiron 15", "quantity" => 10, "price" => 16500000],
     ["id" => "LT002", "proname" => "HP Pavilion 14", "quantity" => 8, "price" => 17200000],
@@ -28,18 +27,16 @@ $products_C2 = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trang chủ</title>
-    <?php require __DIR__ . '/includes/head.php'; ?>
+    <?php require __DIR__ . '/includes/header.php'; ?>
 </head>
 
 <body>
-    <?php require __DIR__ . '/includes/header.php'; ?>
-
     <main class="container my-5">
         <section class="mb-5">
             <?php showProductTable($products_C1, "Danh sách Loại C1"); ?>
@@ -54,8 +51,12 @@ $products_C2 = [
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum officia consequatur inventore eius.</p>
         </section>
     </main>
-
-    <?php require __DIR__ . '/includes/footer.php'; ?>
+    <div class="container mt-5">
+    <h1>Lorem ipsum dolor sit amet.</h1>
+    <P>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum officia consequatur inventore eius, eveniet sequi doloremque delectus praesentium at illo! Mollitia, animi exercitationem eveniet necessitatibus quibusdam nostrum sunt quas dolores odit perspiciatis quam molestias, hic consequuntur fuga eligendi deleniti possimus! Modi porro, impedit inventore perspiciatis sint minus maiores ab suscipit, atque, natus ut sunt exercitationem vitae nostrum voluptatem veniam nam odit tempore maxime quasi doloribus! Perspiciatis alias dignissimos, veniam voluptas obcaecati eligendi natus tempora est incidunt quam suscipit culpa ad assumenda voluptates eaque excepturi minima illo qui maxime, dolorum at, unde molestiae fuga? Magni, maxime necessitatibus eveniet dolores culpa error.</P>
+    </div>
 </body>
-
+<footer>
+    <?php require __DIR__ . '/includes/footer.php'; ?>
+</footer>
 </html>
