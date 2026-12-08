@@ -7,9 +7,9 @@
                 </div>
                 <div class="col-md-6">
                     <h6>Thông tin sinh viên</h6>
-                    <p class="mb-1">Họ tên: Tuấn</p>
-                    <p class="mb-1">MSSV: (điền MSSV)</p>
-                    <p class="mb-1">Email: (điền email)</p>
+                    <p class="mb-1">Họ tên: Trần Anh Tuấn</p>
+                    <p class="mb-1">MSSV: 2125110088</p>
+                    <p class="mb-1">Email: trananhtuan1835@gmail.com</p>
                 </div>
             </div>
             <hr>

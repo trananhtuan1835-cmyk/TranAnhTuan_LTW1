@@ -1,59 +1,55 @@
 <?php
+const GENDERS = ["1" => "Nam", "2" => "Nữ", "3" => "Khác"];
+const CLASSES = ["CCQ25111C", "CCQ25111D", "CCQ25111G"];
 
 function formatPrice($price, $currency = "đ", $decimals = 0)
 {
-    return number_format($price, $decimals, ",", ".") . " " . $currency;
+    return number_format($price, $decimals, ",", ".") . " $currency";
 }
 
 function getTotalQuantity($products)
 {
     $total = 0;
-
     foreach ($products as $product) {
-        $total += $product['quantity'];
+        $total += $product["quantity"];
     }
-
     return $total;
 }
 
 function getTotalPrice($products)
 {
     $total = 0;
-
     foreach ($products as $product) {
-        $total += $product['quantity'] * $product['price'];
+        $total += $product["quantity"] * $product["price"];
     }
-
     return $total;
 }
 
-function showProductTable($products, $title, $currency = "đ", $decimals = 0)
+function showProductTable($products, $tableTitle, $currency = "đ", $decimals = 0)
 {
-    echo '<h5 class="mb-3">' . htmlspecialchars($title) . '</h5>';
-    echo '<table class="table table-striped table-bordered">';
-    echo '<thead class="table-dark">';
-    echo '<tr><th>STT</th><th>Mã SP</th><th>Tên sản phẩm</th><th class="text-end">Số lượng</th><th class="text-end">Giá nhập</th></tr>';
-    echo '</thead>';
-    echo '<tbody>';
+    echo "<h3 class='mt-4 mb-3'>$tableTitle</h3>";
+    echo "<div class='table-responsive'><table class='table table-bordered table-hover table-striped align-middle'>";
+    echo "<thead class='table-dark'><tr><th>STT</th><th>Mã SP</th><th>Tên sản phẩm</th><th>Số lượng</th><th class='text-end'>Giá nhập</th></tr></thead><tbody>";
 
-    $stt = 1;
-    foreach ($products as $product) {
-        echo '<tr>';
-        echo '<td>' . $stt++ . '</td>';
-        echo '<td>' . htmlspecialchars($product['id']) . '</td>';
-        echo '<td>' . htmlspecialchars($product['proname']) . '</td>';
-        echo '<td class="text-end">' . $product['quantity'] . '</td>';
-        echo '<td class="text-end">' . formatPrice($product['price'], $currency, $decimals) . '</td>';
-        echo '</tr>';
+    foreach ($products as $key => $product) {
+        echo "<tr>";
+        echo "<td>" . ($key + 1) . "</td>";
+        echo "<td>{$product['id']}</td>";
+        echo "<td>{$product['proname']}</td>";
+        echo "<td class='text-center'>{$product['quantity']}</td>";
+        echo "<td class='text-end'>" . formatPrice($product["price"], $currency, $decimals) . "</td>";
+        echo "</tr>";
     }
 
-    echo '</tbody>';
-    echo '<tfoot>';
-    echo '<tr class="table-warning fw-bold">';
-    echo '<td colspan="3" class="text-end">Tổng cộng</td>';
-    echo '<td class="text-end">' . getTotalQuantity($products) . '</td>';
-    echo '<td class="text-end">' . formatPrice(getTotalPrice($products), $currency, $decimals) . '</td>';
-    echo '</tr>';
-    echo '</tfoot>';
-    echo '</table>';
+    echo "</tbody><tfoot class='table-warning fw-bold'><tr>";
+    echo "<td colspan='3' class='text-end'>Tổng cộng</td>";
+    echo "<td class='text-center'>" . getTotalQuantity($products) . "</td>";
+    echo "<td class='text-end'>" . formatPrice(getTotalPrice($products), $currency, $decimals) . "</td>";
+    echo "</tr></tfoot></table></div>";
+}
+
+function getInput($source, $key)
+{
+    $value = $source[$key] ?? "";
+    return is_string($value) ? trim($value) : "";
 }

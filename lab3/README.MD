@@ -1,23 +1,28 @@
-# Lab3 - Function trong PHP
+# Lab 3
 
-## Mục đích và lợi ích của Function
-Function gom một đoạn mã làm một việc cụ thể để gọi lại nhiều lần, giúp tái sử dụng code, giảm lặp và dễ bảo trì.
+## Các lệnh nhúng file
+| Lệnh | File tồn tại | File không tồn tại | Nhúng 2 lần |
+|---|---|---|---|
+| include | Chạy bình thường | Warning, chạy tiếp | Hiện 2 lần |
+| require | Chạy bình thường | Fatal error, dừng | Hiện 2 lần |
+| include_once | Chạy bình thường | Warning, chạy tiếp | Hiện 1 lần |
+| require_once | Chạy bình thường | Fatal error, dừng | Hiện 1 lần |
 
-## Các loại Function đã sử dụng
-- Có trả về giá trị: formatPrice(), getTotalQuantity(), getTotalPrice().
-- Không trả về giá trị (xuất HTML): showProductTable().
-- Có tham số mặc định: formatPrice(), showProductTable().
+## Function
+- Mục đích: gom một công việc để tái sử dụng, giảm lặp code, dễ bảo trì.
+- Loại đã dùng: có tham số, có giá trị trả về, không trả về giá trị, có tham số mặc định.
+- Parameter là biến khai báo trong hàm; Argument là giá trị truyền vào khi gọi.
+- Hàm có tham số mặc định: formatPrice(), showProductTable().
+- return trả giá trị về nơi gọi và kết thúc hàm; echo xuất dữ liệu ra trình duyệt.
+- Tách hàm ra file riêng: dùng chung nhiều trang, sửa một nơi, code gọn.
 
-## Parameter và Argument
-- Parameter: biến khai báo trong hàm, ví dụ $price, $currency.
-- Argument: giá trị truyền vào khi gọi hàm, ví dụ formatPrice(250000, "VNĐ").
+## Class và Object
+- Function dùng cho một tác vụ độc lập; Class dùng khi dữ liệu và hành vi gắn với cùng một đối tượng.
+- $this trỏ đến đối tượng hiện tại.
+- Toán tử -> truy cập thuộc tính hoặc gọi phương thức của đối tượng.
+- Tái sử dụng phương thức giúp tránh lặp code, kết quả nhất quán, dễ sửa.
 
-## Hàm dùng tham số mặc định
-formatPrice($price, $currency = "đ", $decimals = 0) và showProductTable($products, $title, $currency = "đ", $decimals = 0).
-
-## Phân biệt return và echo
-- return: trả giá trị về nơi gọi để dùng tiếp và kết thúc hàm.
-- echo: xuất nội dung trực tiếp ra trình duyệt, không trả giá trị.
-
-## Lợi ích của hàm dùng chung trong file riêng
-Dễ quản lý, nhiều trang dùng chung bằng require_once, sửa một nơi áp dụng toàn bộ website.
+## GET và POST
+- GET: dữ liệu nằm trên URL (Query String); dùng để tìm kiếm, lọc, chia sẻ liên kết.
+- POST: dữ liệu nằm trong Request Body; dùng khi gửi thông tin nhạy cảm hoặc thêm, sửa dữ liệu.
+- POST không tự mã hóa dữ liệu, cần HTTPS để bảo mật.

@@ -24,8 +24,7 @@ $menu = [
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
-                    <img src="assets/images/logo.svg" alt="Logo" width="32" height="32">
-                    Website PHP
+                    LAB 3
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
                     <span class="navbar-toggler-icon"></span>
