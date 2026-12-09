@@ -1,43 +1,50 @@
 <?php
-$pageTitle = $pageTitle ?? "Website PHP";
-$currentPage = basename($_SERVER["PHP_SELF"]);
-$menu = [
-    "index.php" => "Trang chủ",
-    "about.php" => "Giới thiệu",
-    "index2.php" => "Sinh viên",
-    "form-get.php" => "Form GET",
-    "form-post.php" => "Form POST",
-    "student-search.php" => "Tìm kiếm",
-];
+$currentPage = basename($_SERVER["SCRIPT_NAME"]);
+$pageTitle = $pageTitle ?? "Quản lý sinh viên";
+
+function navActive(string $currentPage, array $files): string
+{
+    return in_array($currentPage, $files) ? "active" : "";
+}
 ?>
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle) ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
-                    LAB 4
+
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="student_index.php">Quản lý sinh viên</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link <?= navActive($currentPage, ['index.php']) ?>"
+                            href="index.php">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= navActive($currentPage, ['student_index.php', 'student_detail.php', 'student_edit.php', 'student_delete.php']) ?>"
+                            href="student_index.php">Danh sách sinh viên</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= navActive($currentPage, ['student_add.php']) ?>"
+                            href="student_add.php">Thêm sinh viên</a>
+                    </li>
+                </ul>
+                <a href="student_add.php" class="btn btn-outline-light btn-sm">
+                    + Thêm mới
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="mainMenu">
-                    <ul class="navbar-nav ms-auto">
-                        <?php foreach ($menu as $link => $label): ?>
-                            <li class="nav-item">
-                                <a class="nav-link <?= $currentPage === $link ? "active" : "" ?>" href="<?= $link ?>"><?= $label ?></a>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
             </div>
-        </nav>
-    </header>
+        </div>
+    </nav>
