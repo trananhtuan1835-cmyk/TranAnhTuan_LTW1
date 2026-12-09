@@ -31,7 +31,7 @@ function navActive(string $currentPage, array $files): string
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
                         <a class="nav-link <?= navActive($currentPage, ['index.php']) ?>"
-                            href="index.php">Trang chủ</a>
+                            href="Student_index.php">Trang chủ</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link <?= navActive($currentPage, ['student_index.php', 'student_detail.php', 'student_edit.php', 'student_delete.php']) ?>"
